@@ -1,0 +1,13 @@
+flowchart LR
+    User --> CF[CloudFront + WAF + ACM]
+    CF --> ALB[Application Load Balancer]
+    ALB --> ASG[EC2 Auto Scaling Group<br/>Flask API]
+
+    ASG --> RDS[(Amazon RDS)]
+    ASG --> DDB[(DynamoDB)]
+
+    ASG --> Lambda[AWS Lambda]
+    Lambda --> SNS[SNS / SES]
+
+    ASG --> CW[CloudWatch]
+
